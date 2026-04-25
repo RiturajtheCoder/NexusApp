@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NexusApp</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bolt"></i> NexusApp
+        </div>
+        <div class="nav-links">
+            <span id="user-email-display" style="font-size: 0.9rem; color: #64748b; margin-right: 1rem;"></span>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="logout-btn" class="btn btn-outline">Logout <i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fa-solid fa-house"></i> Overview</a></li>
+                <li><a href="#"><i class="fa-solid fa-list-check"></i> Tasks</a></li>
+                <li><a href="#"><i class="fa-solid fa-chart-pie"></i> Analytics</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </aside>
+        
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <h1 class="welcome-msg">Welcome, <span id="user-name">Loading...</span>! 👋</h1>
+                <p>Here's what's happening with your projects today.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Tasks Completed</h4>
+                    <div class="value" id="stat-tasks">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Active Projects</h4>
+                    <div class="value" id="stat-projects">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Productivity Score</h4>
+                    <div class="value">94%</div>
+                </div>
+            </div>
+
+            <div class="ai-suggestion">
+                <i class="fa-solid fa-wand-magic-sparkles ai-icon"></i>
+                <div>
+                    <h3 style="margin-bottom: 0.5rem;">AI Insight</h3>
+                    <p id="ai-suggestion-text">Loading insights...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Ensure authentication before loading dashboard content
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('token')) {
+                window.location.href = 'login.html';
+            } else {
+                fetchDashboardData();
+            }
+        });
+    </script>
+</body>
+</html>

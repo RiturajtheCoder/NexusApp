@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusApp - Modern Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bolt"></i> NexusApp
+        </div>
+        <div class="nav-links">
+            <a href="login.html" class="btn btn-outline">Log In</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="landing-page">
+        <div class="hero">
+            <h1>Manage your tasks with <span class="highlight">Intelligence</span></h1>
+            <p>NexusApp is a premium, AI-powered platform designed for modern professionals to track, manage, and optimize their daily workflow.</p>
+            <div class="cta-buttons">
+                <a href="signup.html" class="btn btn-primary btn-large">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card glass">
+                <i class="fa-solid fa-shield-halved feature-icon"></i>
+                <h3>Secure Authentication</h3>
+                <p>Enterprise-grade security with JWT and bcrypt hashing.</p>
+            </div>
+            <div class="feature-card glass">
+                <i class="fa-solid fa-chart-line feature-icon"></i>
+                <h3>Smart Dashboard</h3>
+                <p>Personalized analytics and insights generated dynamically.</p>
+            </div>
+            <div class="feature-card glass">
+                <i class="fa-solid fa-brain feature-icon"></i>
+                <h3>AI Suggestions</h3>
+                <p>Context-aware recommendations using Python microservices.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
